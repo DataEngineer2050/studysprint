@@ -92,10 +92,13 @@ export default function Home() {
           ) : (
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {decks.map((deck) => (
-                <li key={deck.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <li key={deck.id} className="rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                  <a href={`/decks/${deck.id}`} className="block p-5 focus:outline-none focus:ring-4 focus:ring-emerald-200">
                   <div className="mb-5 grid size-10 place-items-center rounded-xl bg-amber-100 text-lg text-amber-900" aria-hidden="true">✎</div>
                   <h3 className="break-words text-lg font-bold">{deck.name}</h3>
                   <p className="mt-2 text-sm text-slate-500">Created {new Date(deck.created_at).toLocaleDateString()}</p>
+                  <span className="mt-4 inline-block text-sm font-bold text-emerald-800">Manage cards →</span>
+                  </a>
                 </li>
               ))}
             </ul>
