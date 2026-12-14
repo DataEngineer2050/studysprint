@@ -24,3 +24,6 @@ create index if not exists cards_deck_created_at_idx
   on public.cards (deck_id, created_at);
 
 alter table public.cards enable row level security;
+
+grant select, insert, update, delete on public.decks to service_role;
+grant select, insert, update, delete on public.cards to service_role;

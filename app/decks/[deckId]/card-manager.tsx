@@ -94,6 +94,8 @@ export default function CardManager({ deckId }: { deckId: string }) {
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">Build your study set</p>
           <h1 className="mt-2 text-4xl font-black tracking-tight">Cards</h1>
           <p className="mt-3 text-slate-600">Add a question on the front and its answer on the back. Each side can be up to 200 characters.</p>
+          {cards.length > 0 && <a href={`/decks/${deckId}/study`} className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-emerald-800 px-5 font-bold text-white hover:bg-emerald-900">Study deck</a>}
+          {!loading && cards.length === 0 && <p className="mt-5 text-sm font-semibold text-slate-600">Add cards before starting a study session.</p>}
         </header>
 
         <form onSubmit={addCard} className="grid gap-4 rounded-3xl border border-emerald-100 bg-white p-5 shadow-sm sm:p-6">
